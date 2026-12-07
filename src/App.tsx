@@ -3,10 +3,8 @@ import { Layout } from './components/Layout'
 import { PageMessage } from './components/PageMessage'
 import { usePageTitle } from './components/usePageTitle'
 
-function Catalog() {
-  usePageTitle('Каталог')
-  return <h1>Каталог книг</h1>
-}
+import { CatalogPage } from './pages/CatalogPage'
+import { ProductPage } from './pages/ProductPage'
 
 function NotFound() {
   usePageTitle('Страница не найдена')
@@ -17,7 +15,8 @@ export function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<Catalog />} />
+        <Route index element={<CatalogPage />} />
+        <Route path="product/:id" element={<ProductPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
