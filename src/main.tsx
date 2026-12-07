@@ -10,7 +10,7 @@ if (!root) throw new Error('Не найден корневой элемент п
 
 createRoot(root).render(
   <StrictMode>
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <BrowserRouter future={{ v7_startTransition: false, v7_relativeSplatPath: true }}>
       <ShopProvider>
         <App />
       </ShopProvider>

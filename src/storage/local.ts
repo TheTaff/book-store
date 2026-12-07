@@ -17,8 +17,8 @@ function isCartLine(value: unknown): value is CartLine {
 }
 
 function isOrderLine(value: unknown): value is OrderLine {
-  return isObject(value) && isCartLine(value) && 'title' in value && typeof value.title === 'string'
-    && 'author' in value && typeof value.author === 'string' && 'unitPrice' in value && isMoney(value.unitPrice)
+  return isObject(value) && typeof value.title === 'string' && typeof value.author === 'string'
+    && isMoney(value.unitPrice) && isCartLine(value)
 }
 
 function isReceipt(value: unknown): value is Receipt {
