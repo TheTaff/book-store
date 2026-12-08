@@ -1,13 +1,13 @@
-import { genres } from '../domain/catalog'
 import type { CatalogFilters as Filters } from '../domain/catalog'
 
 type Props = {
+  genres: readonly string[]
   filters: Filters
   onChange: (value: Partial<Filters>) => void
   onReset: () => void
 }
 
-export function CatalogFilters({ filters, onChange, onReset }: Props) {
+export function CatalogFilters({ genres, filters, onChange, onReset }: Props) {
   function toggleGenre(genre: string, checked: boolean) {
     const selectedGenres = checked
       ? [...filters.selectedGenres, genre]

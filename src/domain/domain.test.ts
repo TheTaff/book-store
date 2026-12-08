@@ -44,13 +44,23 @@ describe('Каталог', () => {
   it('восстанавливает фильтры из URL и сортирует отфильтрованные книги', () => {
     const filters = readFilters(new URLSearchParams({
       q: '  герберт ', genre: 'Фантастика', minPrice: '500', maxPrice: '800', inStock: '1', sort: 'price-asc',
-    }))
-    expect(readFilters(writeFilters(filters))).toEqual(filters)
+    }), book.genres)
+    expect(readFilters(writeFilters(filters), book.genres)).toEqual(filters)
     expect(sortBooks(filterBooks([book, cheap, unavailable], filters), filters.sort)).toEqual([cheap, book])
   })
 
+  it('восстанавливает новый жанр каталога один раз и пропускает удалённый', () => {
+    const newGenre = 'Мемуары'
+    const params = new URLSearchParams()
+    params.append('genre', newGenre)
+    params.append('genre', 'Удалённый жанр')
+    params.append('genre', newGenre)
+
+    expect(readFilters(params, [newGenre]).selectedGenres).toEqual([newGenre])
+  })
+
   it('игнорирует ошибочные параметры и не меняет исходный список', () => {
-    const filters = readFilters(new URLSearchParams('minPrice=bad&genre=bad&sort=bad'))
+    const filters = readFilters(new URLSearchParams('minPrice=bad&genre=bad&sort=bad'), book.genres)
     expect(filters).toMatchObject({ minPrice: '', selectedGenres: [], sort: 'title' })
     const books = [book, cheap]
     expect(sortBooks(books, 'price-asc')).toEqual([cheap, book])

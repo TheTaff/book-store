@@ -1,7 +1,5 @@
 import type { Book } from './types'
 
-export const genres = ['Классика', 'Фантастика', 'Фэнтези', 'Детектив', 'Приключения', 'Научпоп']
-
 export const sortOptions = [
   { value: 'title', label: 'По названию' },
   { value: 'price-asc', label: 'Сначала дешевле' },
@@ -23,10 +21,12 @@ function priceBound(value: string | null): string {
   return value && /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) ? value : ''
 }
 
-export function readFilters(params: URLSearchParams): CatalogFilters {
+export function readFilters(params: URLSearchParams, genres: readonly string[]): CatalogFilters {
+  const selectedGenres = params.getAll('genre')
+
   return {
     query: params.get('q') ?? '',
-    selectedGenres: genres.filter((genre) => params.getAll('genre').includes(genre)),
+    selectedGenres: genres.filter((genre) => selectedGenres.includes(genre)),
     minPrice: priceBound(params.get('minPrice')),
     maxPrice: priceBound(params.get('maxPrice')),
     inStock: params.get('inStock') === '1',

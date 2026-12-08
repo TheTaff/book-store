@@ -4,12 +4,12 @@ import { CatalogFilters as FilterPanel } from '../components/CatalogFilters'
 import { usePageTitle } from '../components/usePageTitle'
 import { filterBooks, readFilters, sortBooks, sortOptions, writeFilters } from '../domain/catalog'
 import type { CatalogFilters } from '../domain/catalog'
-import { books } from '../storage/catalog'
+import { books, genres } from '../storage/catalog'
 
 export function CatalogPage() {
   usePageTitle('Каталог')
   const [params, setParams] = useSearchParams()
-  const filters = readFilters(params)
+  const filters = readFilters(params, genres)
   const results = sortBooks(filterBooks(books, filters), filters.sort)
 
   function updateFilters(changes: Partial<CatalogFilters>) {
@@ -41,7 +41,7 @@ export function CatalogPage() {
         </label>
       </div>
       <div className="catalog-layout">
-        <FilterPanel filters={filters} onChange={updateFilters} onReset={resetFilters} />
+        <FilterPanel genres={genres} filters={filters} onChange={updateFilters} onReset={resetFilters} />
         <section aria-label="Результаты поиска">
           <p className="result-count" role="status">Найдено книг: {results.length}</p>
           {results.length ? (
