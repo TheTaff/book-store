@@ -2,7 +2,8 @@ import type { Book } from '../domain/types'
 
 export function BookCover({ book }: { book: Book }) {
   if (book.cover.startsWith('/covers/')) {
-    return <img className="book-cover-image" src={book.cover} alt="" />
+    const coverUrl = import.meta.env.BASE_URL + book.cover.slice(1)
+    return <img className="book-cover-image" src={coverUrl} alt="" />
   }
 
   return (
